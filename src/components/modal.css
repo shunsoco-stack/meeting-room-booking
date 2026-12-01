@@ -1,0 +1,61 @@
+/* モーダル */
+.mrb-modal-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(100% - 2rem, 34rem);
+  max-height: calc(100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #dce3ee;
+  border-radius: 16px;
+  box-shadow: 0 24px 80px rgb(19 34 62 / 23%);
+}
+
+.mrb-modal-dialog::backdrop {
+  background: rgb(27 40 65 / 49%);
+}
+
+.mrb-modal-content {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1rem, 5vw, 1.75rem);
+}
+
+.mrb-modal-heading {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.mrb-modal-heading h2,
+.mrb-modal-heading p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.mrb-modal-heading h2 {
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+.mrb-modal-heading p {
+  color: #505e73;
+  line-height: 1.7;
+}
+
+/* 操作ボタン */
+.mrb-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
+@media (max-width: 390px) {
+  .mrb-modal-actions > button {
+    flex: 1 1 auto;
+  }
+}

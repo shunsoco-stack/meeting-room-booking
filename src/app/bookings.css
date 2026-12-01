@@ -1,0 +1,285 @@
+/* 予約フォームと操作ボタン */
+.booking-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.form-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.inline-actions,
+.table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.table-actions {
+  gap: 3px;
+  flex-wrap: nowrap;
+}
+.table-actions .icon-button {
+  border-color: var(--line);
+}
+
+/* 予約一覧と絞り込み */
+.filter-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 210px)) minmax(0, 1fr);
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 12px;
+}
+.table-count {
+  margin-left: 5px;
+  color: var(--muted);
+  font-size: 0.77rem;
+  font-weight: 600;
+}
+.scroll-panel {
+  max-width: 100%;
+  overflow: auto;
+}
+.booking-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  text-align: left;
+}
+.booking-table th,
+.booking-table td {
+  padding: 9px 12px;
+  vertical-align: middle;
+}
+.booking-table th {
+  color: var(--muted);
+  background: #f9fafc;
+  font-size: 0.76rem;
+  font-weight: 750;
+}
+.booking-table td {
+  border-top: 1px solid var(--line);
+}
+.booking-table td:nth-child(2) {
+  width: 34%;
+}
+.booking-table strong {
+  font-weight: 750;
+}
+.booking-table .cancelled-row {
+  color: var(--muted);
+  background: #fafbfc;
+}
+.table-date {
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.table-note {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* 日付の移動とタイムライン */
+.day-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 12px;
+  padding: 10px;
+}
+.day-picker .input {
+  width: min(100%, 165px);
+}
+.timeline-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.timeline-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.timeline-legend span::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: #ccebdd;
+}
+.timeline-legend span:nth-child(2)::before {
+  background: #88adf7;
+}
+.timeline-legend span:nth-child(3)::before {
+  background: #c04e5c;
+}
+.timeline-scroll {
+  padding: 6px 15px;
+}
+.timeline {
+  min-width: 590px;
+}
+.timeline-lane {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  min-height: 45px;
+  align-items: center;
+  gap: 5px;
+}
+.timeline-lane + .timeline-lane {
+  border-top: 1px solid var(--line);
+}
+.timeline-name {
+  padding-right: 8px;
+  font-size: 0.77rem;
+  font-weight: 700;
+}
+.timeline-axis,
+.timeline-track {
+  position: relative;
+  height: 32px;
+}
+.timeline-axis span {
+  position: absolute;
+  bottom: 0;
+  color: var(--muted);
+  font-size: 0.73rem;
+  font-variant-numeric: tabular-nums;
+}
+.timeline-axis .timeline-last {
+  right: 0;
+}
+.timeline-track {
+  overflow: hidden;
+  border-radius: 4px;
+  background: #f2f4f7;
+}
+.timeline-tick,
+.timeline-now {
+  position: absolute;
+  z-index: 2;
+  width: 1px;
+  inset-block: 0;
+  background: #a0abb955;
+}
+.timeline-now {
+  width: 2px;
+  background: #c04e5c;
+}
+.timeline-open {
+  position: absolute;
+  inset-block: 0;
+  background: #e8f6ee;
+}
+.timeline-booking {
+  position: absolute;
+  overflow: hidden;
+  inset-block: 3px;
+  display: block;
+  border-radius: 3px;
+  border: 1px solid #9db8f2;
+  padding: 3px;
+  background: #d7e5ff;
+  color: #1a489e;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.7rem;
+  font-weight: 750;
+}
+
+/* 日別の空き枠と予約カード */
+.day-room-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.day-room-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.day-room-slots {
+  display: grid;
+  gap: 5px;
+  padding: 9px 12px;
+}
+.day-room-slots h4 {
+  margin: 0;
+  font-size: 0.79rem;
+  font-weight: 750;
+}
+.day-room-bookings {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.day-room-bookings li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  min-height: 55px;
+  padding: 5px 12px;
+  border-top: 1px solid var(--line);
+}
+.day-room-bookings strong {
+  font-size: 0.83rem;
+}
+.day-room-bookings p {
+  color: var(--muted);
+  font-size: 0.73rem;
+}
+.removed-rooms {
+  margin-top: 14px;
+}
+.removed-rooms h2 {
+  font-size: 0.88rem;
+  font-weight: 750;
+}
+
+@media (max-width: 600px) {
+  .filter-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .filter-panel .inline-actions {
+    grid-column: 1 / -1;
+  }
+  .day-picker {
+    padding: 8px;
+  }
+  .day-picker .input {
+    flex: 1 1 105px;
+  }
+  .day-picker .text-link {
+    flex-basis: 100%;
+  }
+  .day-room-bookings li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 5px;
+  }
+  .day-room-bookings li > .usage-time {
+    grid-column: 1;
+  }
+  .day-room-bookings li > div:nth-child(2) {
+    grid-column: 1;
+  }
+  .day-room-bookings li > :nth-child(3) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
