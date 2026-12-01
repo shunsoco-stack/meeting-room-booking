@@ -1,0 +1,329 @@
+/* ホームの概要 */
+.today-board {
+  display: grid;
+  gap: 23px;
+}
+.today-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  min-height: 205px;
+  padding: 26px 29px;
+  border-radius: 17px;
+  background: linear-gradient(106deg, #1949aa 0%, #245dcf 57%, #2866dc 100%);
+  color: white;
+}
+.hero-copy {
+  align-self: center;
+}
+.hero-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 9px;
+  padding: 4px 9px;
+  border: 1px solid #ffffff45;
+  border-radius: 6px;
+  background: #ffffff16;
+  font-size: 0.76rem;
+  font-weight: 750;
+}
+.today-hero h1 {
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  font-weight: 850;
+  line-height: 1.25;
+  letter-spacing: -0.045em;
+}
+.hero-copy > p:last-child {
+  margin-top: 9px;
+  color: #eff4ff;
+  font-size: 0.86rem;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hero-primary {
+  background: white;
+  color: #1c50b6;
+  box-shadow: 0 2px 6px #0f347640;
+}
+.hero-primary:hover {
+  background: #eaf1ff;
+}
+.hero-secondary {
+  border-color: #ffffff80;
+  background: #17499880;
+  color: white;
+}
+.hero-secondary:hover {
+  background: #174998;
+}
+.hero-secondary:focus-visible,
+.hero-primary:focus-visible {
+  outline-color: #fff;
+}
+.hero-decoration {
+  position: absolute;
+  z-index: -1;
+  inset: -75% -6% -15% auto;
+  width: 55%;
+  min-width: 370px;
+  transform: rotate(-14deg);
+  background-image:
+    linear-gradient(#ffffff18 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff18 1px, transparent 1px);
+  background-size: 37px 37px;
+  -webkit-mask-image: linear-gradient(to left, #000 30%, transparent);
+  mask-image: linear-gradient(to left, #000 30%, transparent);
+}
+.hero-decoration span {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 5px;
+  background: #fff3;
+}
+.hero-decoration span:nth-child(1) {
+  top: 45%;
+  right: 30%;
+}
+.hero-decoration span:nth-child(2) {
+  top: 56%;
+  right: 43%;
+  background: #c0e8ff75;
+}
+.hero-decoration span:nth-child(3) {
+  top: 66%;
+  right: 18%;
+}
+.hero-decoration span:nth-child(4) {
+  top: 70%;
+  right: 63%;
+  width: 71px;
+  background: #c0e8ff55;
+}
+
+/* 集計カードと空き枠 */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+}
+.metric-icon,
+.room-symbol {
+  display: grid;
+  place-items: center;
+  flex: 0 0 39px;
+  height: 39px;
+  border-radius: 9px;
+}
+.metric-blue,
+.room-meeting {
+  background: var(--blue-soft);
+  color: #2455af;
+}
+.metric-amber {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+.metric-green,
+.room-booth {
+  background: var(--green-soft);
+  color: var(--green);
+}
+.metric-violet {
+  background: #f0edff;
+  color: #604ab7;
+}
+.metric p {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.metric strong {
+  font-size: 1.38rem;
+  line-height: 1.15;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+.metric small {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.availability-row {
+  display: grid;
+  grid-template-columns: minmax(185px, 0.75fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 66px;
+  padding: 8px 15px;
+}
+.availability-row + .availability-row {
+  border-top: 1px solid var(--line);
+}
+.room-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.room-identity h3 {
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+.room-identity p {
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+.slot-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.slot-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border: 1px solid #cde8d9;
+  border-radius: 7px;
+  background: #eef8f2;
+  color: #126243;
+  font-size: 0.77rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.slot-button:hover {
+  border-color: #80b99c;
+  background: #def2e7;
+}
+
+/* 利用中・次の予約・注意事項 */
+.today-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.detail-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+.detail-card h2 svg {
+  color: var(--accent);
+}
+.detail-card:last-child h2 svg {
+  color: var(--amber);
+}
+.usage-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.usage-rows li {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 10px 12px;
+}
+.usage-rows li + li {
+  border-top: 1px solid var(--line);
+}
+.usage-rows strong {
+  font-size: 0.81rem;
+  font-weight: 750;
+}
+.usage-rows p {
+  color: var(--muted);
+  font-size: 0.73rem;
+}
+.usage-meta {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+}
+.usage-time {
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 750;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1080px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .today-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .today-board {
+    gap: 16px;
+  }
+  .today-hero {
+    min-height: 0;
+    padding: 18px;
+    gap: 14px;
+  }
+  .hero-date {
+    margin-bottom: 6px;
+  }
+  .hero-copy > p:last-child {
+    font-size: 0.77rem;
+  }
+  .hero-actions {
+    gap: 6px;
+  }
+  .hero-actions .button {
+    padding-inline: 8px;
+    font-size: 0.76rem;
+  }
+  .metric {
+    gap: 8px;
+    padding: 10px;
+  }
+  .metric-icon {
+    flex-basis: 32px;
+    height: 32px;
+  }
+  .metric-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+  .metric p {
+    font-size: 0.69rem;
+  }
+  .availability-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 8px 11px;
+  }
+  .today-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

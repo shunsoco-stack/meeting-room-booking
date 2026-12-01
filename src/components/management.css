@@ -1,0 +1,318 @@
+/* 画面の見出しと共通カード部品 */
+.mrb-heading-with-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.mrb-icon-tile {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  place-items: center;
+  color: #235aca;
+  background: #eef3fe;
+  border-radius: 12px;
+}
+
+.mrb-icon-tile svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.mrb-card-heading {
+  min-width: 0;
+}
+
+.mrb-card-heading h2,
+.mrb-card-heading p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.mrb-card-heading h2 {
+  font-size: 1.125rem;
+  font-weight: 750;
+}
+
+.mrb-card-heading p {
+  margin-top: 0.45rem;
+  color: #505e73;
+  line-height: 1.75;
+}
+
+/* 部屋・ブース */
+.mrb-room-grid,
+.mrb-backup-grid,
+.mrb-about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.mrb-room-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1rem, 2.3vw, 1.5rem);
+}
+
+.mrb-room-title {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.mrb-booth-tile {
+  color: #236953;
+  background: #e7f5ef;
+}
+
+.mrb-room-name {
+  min-width: 0;
+}
+
+.mrb-room-name h2 {
+  margin: 0.35rem 0 0;
+  font-size: 1.2rem;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.mrb-room-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  background: #f6f8fc;
+  border-radius: 10px;
+}
+
+.mrb-room-facts dt {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #4c5b71;
+  font-size: 0.81rem;
+}
+
+.mrb-room-facts svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
+}
+
+.mrb-room-facts dd {
+  margin: 0.2rem 0 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.mrb-equipment {
+  flex: 1;
+  min-width: 0;
+}
+
+.mrb-equipment h3 {
+  margin: 0 0 0.5rem;
+  color: #4c5b71;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.mrb-equipment p {
+  margin: 0;
+  color: #4c5b71;
+  font-size: 0.9rem;
+}
+
+.mrb-equipment-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mrb-equipment-list li {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.mrb-room-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #e6ebf2;
+}
+
+.mrb-remove-button {
+  min-width: 44px;
+  min-height: 44px;
+  color: #9e303d;
+}
+
+.mrb-remove-button:hover {
+  background: #fdf0f1;
+}
+
+/* 部屋の編集フォーム */
+.mrb-room-form {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.mrb-form-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.mrb-form-pair input,
+.mrb-form-pair select {
+  width: 100%;
+  min-width: 0;
+}
+
+.mrb-field-hint {
+  color: #505e73;
+  font-size: 0.78rem;
+}
+
+/* バックアップと復旧 */
+.mrb-backup-card,
+.mrb-about-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: clamp(1rem, 2.3vw, 1.5rem);
+}
+
+.mrb-backup-actions {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: auto;
+  padding-top: 0.3rem;
+}
+
+.mrb-backup-actions button,
+.mrb-file-label {
+  min-width: 0;
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.mrb-file-field {
+  position: relative;
+  max-width: 100%;
+}
+
+.mrb-file-label {
+  max-width: 100%;
+  cursor: pointer;
+}
+
+.mrb-file-input:focus + .mrb-file-label {
+  outline: 2px solid #235aca;
+  outline-offset: 3px;
+}
+
+.mrb-file-input:disabled + .mrb-file-label {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.mrb-reset-tile {
+  color: #9e303d;
+  background: #fceff0;
+}
+
+.mrb-reset-button {
+  color: #9e303d;
+}
+
+.mrb-recovery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block-end: 1rem;
+}
+
+.mrb-recovery h2,
+.mrb-recovery p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.mrb-recovery h2 {
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+}
+
+/* デモの案内 */
+.mrb-about-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  background: #f8faff;
+  border-color: #dae5ff;
+}
+
+.mrb-about-hero .mrb-card-heading {
+  flex: 1 1 22rem;
+}
+
+.mrb-about-grid {
+  margin-top: 1rem;
+}
+
+.mrb-credit {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 1.15rem 0 0;
+  color: #505e73;
+}
+
+.mrb-credit dd {
+  margin: 0;
+  color: #24344f;
+  font-weight: 700;
+}
+
+/* 小さい画面 */
+@media (max-width: 640px) {
+  .mrb-room-grid,
+  .mrb-backup-grid,
+  .mrb-about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 390px) {
+  .mrb-backup-actions > *,
+  .mrb-file-label {
+    width: 100%;
+  }
+}
